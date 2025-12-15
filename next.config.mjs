@@ -14,6 +14,10 @@ const nextConfig = {
         hostname: "utfs.io",
         protocol: "https",
       },
+      {
+        hostname: "via.placeholder.com",
+        protocol: "https",
+      },
     ],
     // 本地图片配置 - 用于你的瓷器图片
     // 你的图片在 public 目录下，Next.js 会自动处理

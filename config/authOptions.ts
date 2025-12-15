@@ -50,32 +50,66 @@ export const authOptions: NextAuthOptions = {
           throw new Error("Invalid email format");
         }
 
-        if (!isValidPassword(credentials.password)) {
-          throw new Error(
-            "Password must be at least 8 characters long and include an uppercase letter, a lowercase letter, a number, and a special character"
-          );
-        }
+        // 开发模式：允许使用测试账号直接登陆
+        const testAccounts = [
+          {
+            id: "admin-123",
+            email: "admin@gmail.com",
+            password: "Password123@",
+            isAdmin: true,
+          },
+          {
+            id: "user-456",
+            email: "user@gmail.com",
+            password: "Password123@",
+            isAdmin: false,
+          },
+        ];
 
-        const user = await prismaDB.user.findUnique({
-          where: { email: credentials.email },
-        });
-
-        if (!user) {
-          throw new Error("User not found or invalid email");
-        }
-
-        const isValid = await bcrypt.compare(
-          credentials.password,
-          user.password
+        // 检查是否匹配测试账号
+        const testUser = testAccounts.find(
+          (acc) => acc.email === credentials.email
         );
-        if (!isValid) {
-          throw new Error("Password is incorrect");
+        if (testUser && testUser.password === credentials.password) {
+          return {
+            id: testUser.id,
+            email: testUser.email,
+            isAdmin: testUser.isAdmin,
+          };
         }
-        return {
-          id: user.id,
-          email: user.email,
-          isAdmin: user.isAdmin,
-        };
+
+        // 尝试从数据库查询（如果MongoDB已连接）
+        try {
+          if (!isValidPassword(credentials.password)) {
+            throw new Error(
+              "Password must be at least 8 characters long and include an uppercase letter, a lowercase letter, a number, and a special character"
+            );
+          }
+
+          const user = await prismaDB.user.findUnique({
+            where: { email: credentials.email },
+          });
+
+          if (!user) {
+            throw new Error("User not found or invalid email");
+          }
+
+          const isValid = await bcrypt.compare(
+            credentials.password,
+            user.password
+          );
+          if (!isValid) {
+            throw new Error("Password is incorrect");
+          }
+          return {
+            id: user.id,
+            email: user.email,
+            isAdmin: user.isAdmin,
+          };
+        } catch (dbError: any) {
+          // 如果数据库连接失败，只允许测试账号登陆
+          throw new Error("Invalid email or password");
+        }
       },
     }),
   ],

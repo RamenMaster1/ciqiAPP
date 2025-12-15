@@ -60,7 +60,6 @@ const Footer = () => {
     { name: "Dinnerware Sets", href: "/category/餐具套装" },
     { name: "Collectibles", href: "/category/文玩把件" },
     { name: "Wine Sets", href: "/category/酒具系列" },
-    { name: "Antiques", href: "/category/古董臻品" },
   ];
 
   return (

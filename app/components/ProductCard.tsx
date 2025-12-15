@@ -122,9 +122,9 @@ const ProductCard = ({ product }: { product: Product }) => {
                 <span className="text-2xl font-bold text-amber-700 font-serif">
                   ¥{product.price.toLocaleString()}
                 </span>
-                {product.isAntique && (
-                  <span className="ml-1 text-xs text-gray-400 font-normal">Starting from</span>
-                )}
+                {/*{product.isAntique && (
+                 <span className="ml-1 text-xs text-gray-400 font-normal">Starting from</span>
+                )}*/}
               </div>
             </div>
 

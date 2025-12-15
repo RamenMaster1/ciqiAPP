@@ -133,8 +133,6 @@ export const PRICE_RANGES = [
 export const NAV_MENU = [
   { name: "首页", href: "/" },
   { name: "产品展示", href: "/products" },
-  { name: "精品推荐", href: "/featured" },
-  { name: "古董臻品", href: "/antiques" },
   { name: "定制服务", href: "/custom" },
   { name: "瓷艺文化", href: "/culture" },
   { name: "关于我们", href: "/about" }

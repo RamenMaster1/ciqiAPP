@@ -28,13 +28,21 @@ const AllProduct = ({ cat }: { cat: string }) => {
       setError(null);
       
       try {
-        const response = await fetch("/api/get-products-by-category", {
-          method: "POST",
+        // 如果有分类，使用分类 API；否则使用全部产品 API
+        const endpoint = cat ? "/api/get-products-by-category" : "/api/get-all-products";
+        const method = cat ? "POST" : "GET";
+        const options: RequestInit = {
+          method: method,
           headers: {
             "Content-Type": "application/json",
           },
-          body: JSON.stringify({ category: cat }), // 修改这里：使用 category 而不是 cate
-        });
+        };
+
+        if (cat) {
+          options.body = JSON.stringify({ category: cat });
+        }
+
+        const response = await fetch(endpoint, options);
 
         if (!response.ok) {
           throw new Error(`HTTP error! status: ${response.status}`);
@@ -60,9 +68,8 @@ const AllProduct = ({ cat }: { cat: string }) => {
       }
     };
 
-    if (cat) {
-      fetchProducts();
-    }
+    // 总是加载产品，无论是否有 cat 参数
+    fetchProducts();
   }, [cat]);
 
   const sortedAndFilteredProducts = useMemo(() => {

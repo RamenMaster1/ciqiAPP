@@ -129,9 +129,7 @@ const Navbar = () => {
             <NavLink href="/">Home</NavLink>
             <NavLink href="/products">Products</NavLink>
             <NavLink href="/category">Categories</NavLink>
-            <NavLink href="/featured">Featured</NavLink>
-            <NavLink href="/antiques">Antiques</NavLink>
-            <NavLink href={session?.user ? "/order" : "/login"}>My Orders</NavLink>
+            <NavLink href={session?.user ? "/order" : "/login"}>Admin Orders</NavLink>
             {Admin && (
               <NavLink href={session?.user ? "/dashboard" : "/login"}>
                 Admin Dashboard
@@ -209,8 +207,6 @@ const Navbar = () => {
               <NavLink href="/">Home</NavLink>
               <NavLink href="/products">Products</NavLink>
               <NavLink href="/category">Categories</NavLink>
-              <NavLink href="/featured">Featured</NavLink>
-              <NavLink href="/antiques">Antiques</NavLink>
               <NavLink href={session?.user ? "/order" : "/login"}>My Orders</NavLink>
               {Admin && (
                 <NavLink href={session?.user ? "/dashboard" : "/login"}>

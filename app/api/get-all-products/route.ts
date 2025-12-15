@@ -16,7 +16,7 @@ export async function GET(req: NextRequest) {
       return NextResponse.json(
         {
           success: true,
-          message: "暂无产品",
+          message: "No products available",
           data: [],
         },
         { status: 200 }
@@ -35,7 +35,7 @@ export async function GET(req: NextRequest) {
       category: product.category,
 
       quantity: (product as any).quantity || 0,
-      porcelainType: (product as any).porcelainType || "其他",
+      porcelainType: (product as any).porcelainType || "Other",
       dynasty: (product as any).dynasty,
       craftsman: (product as any).craftsman,
       isFeatured: (product as any).isFeatured || false,
@@ -46,18 +46,18 @@ export async function GET(req: NextRequest) {
     return NextResponse.json(
       {
         success: true,
-        message: "获取产品成功",
+        message: "Successfully fetched products",
         data: formattedProducts,
         total: formattedProducts.length,
       },
       { status: 200 }
     );
   } catch (error: any) {
-    console.error("获取产品列表错误:", error);
+    console.error("Error fetching product list:", error);
     return NextResponse.json(
       {
         success: false,
-        message: "获取产品失败",
+        message: "Failed to fetch products",
         error: error.message,
       },
       { status: 500 }

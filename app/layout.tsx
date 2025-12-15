@@ -10,7 +10,7 @@ import ReduxProvider from "@/providers/ReduxProvider";
 import { Toaster as ToastMsg } from "react-hot-toast";
 import ScrollToTopButton from "./components/TopScroller";
 
-// 使用适合中文的字体组合
+// Use a font combination suitable for Chinese
 const inter = Inter({ subsets: ["latin"] });
 const notoSerifSC = Noto_Serif_SC({ 
   subsets: ["latin"],
@@ -19,13 +19,13 @@ const notoSerifSC = Noto_Serif_SC({
 });
 
 export const metadata: Metadata = {
-  title: "御鸿霖瓷器 | 传承千年瓷艺之美",
-  description: "御鸿霖瓷器，专注于高品质景德镇瓷器的展示与销售。青花瓷、粉彩、釉下彩等精品瓷器，传承中国千年瓷艺文化，每一件都是艺术珍品。",
-  keywords: "御鸿霖瓷器,景德镇瓷器,青花瓷,粉彩瓷,釉下彩,陶瓷艺术,中国瓷器,茶具,花瓶,艺术摆件",
-  authors: [{ name: "御鸿霖瓷器" }],
+  title: "Yu Hong Lin Porcelain | Inheriting the Beauty of 1000 Years of Porcelain Art",
+  description: "Yu Hong Lin Porcelain focuses on the display and sale of high-quality Jingdezhen porcelain. Blue and white porcelain, famille rose, underglaze colors, and other exquisite porcelain, inherit the 1000-year-old Chinese porcelain culture, with each piece being a work of art.",
+  keywords: "Yu Hong Lin Porcelain, Jingdezhen Porcelain, Blue and White Porcelain, Famille Rose Porcelain, Underglaze Color, Ceramic Art, Chinese Porcelain, Teapots, Vases, Art Ornaments",
+  authors: [{ name: "Yu Hong Lin Porcelain" }],
   openGraph: {
-    title: "御鸿霖瓷器 | 传承千年瓷艺之美",
-    description: "精选景德镇高品质瓷器，传承中国千年瓷艺文化",
+    title: "Yu Hong Lin Porcelain | Inheriting the Beauty of 1000 Years of Porcelain Art",
+    description: "Selected high-quality Jingdezhen porcelain, inheriting 1000 years of Chinese porcelain culture",
     type: "website",
     locale: "zh_CN",
   }

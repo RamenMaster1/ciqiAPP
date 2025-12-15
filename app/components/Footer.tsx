@@ -8,7 +8,7 @@ import { Phone, Mail, MapPin, Clock } from "lucide-react";
 const Footer = () => {
   const socialLinks = [
     {
-      name: "微信公众号",
+      name: "WeChat",
       href: "#",
       icon: (props: any) => (
         <svg fill="currentColor" viewBox="0 0 24 24" {...props}>
@@ -18,7 +18,7 @@ const Footer = () => {
       ),
     },
     {
-      name: "微博",
+      name: "Weibo",
       href: "#",
       icon: (props: any) => (
         <svg fill="currentColor" viewBox="0 0 24 24" {...props}>
@@ -27,7 +27,7 @@ const Footer = () => {
       ),
     },
     {
-      name: "小红书",
+      name: "Xiaohongshu",
       href: "#",
       icon: (props: any) => (
         <svg fill="currentColor" viewBox="0 0 24 24" {...props}>
@@ -36,7 +36,7 @@ const Footer = () => {
       ),
     },
     {
-      name: "抖音",
+      name: "Douyin",
       href: "#",
       icon: (props: any) => (
         <svg fill="currentColor" viewBox="0 0 24 24" {...props}>
@@ -47,50 +47,49 @@ const Footer = () => {
   ];
 
   const quickLinks = [
-    { name: "关于我们", href: "/about" },
-    { name: "瓷艺文化", href: "/culture" },
-    { name: "定制服务", href: "/custom" },
-    { name: "品质保证", href: "/quality" },
-    { name: "配送说明", href: "/shipping" },
+    { name: "About Us", href: "/about" },
+    { name: "Porcelain Culture", href: "/culture" },
+    { name: "Custom Services", href: "/custom" },
+    { name: "Quality Assurance", href: "/quality" },
+    { name: "Shipping Info", href: "/shipping" },
   ];
 
   const productCategories = [
-    { name: "茶具系列", href: "category/茶具系列" },
-    { name: "花瓶摆件", href: "/category/花瓶摆件" },
-    { name: "餐具套餐", href: "/category/餐具套装" },
-    { name: "文玩把件", href: "/category/文玩把件" },
-    { name: "酒具系列", href: "/category/酒具系列" },
-    { name: "古董臻品", href: "/category/古董臻品" },
+    { name: "Tea Ware", href: "category/茶具系列" },
+    { name: "Vases & Ornaments", href: "/category/花瓶摆件" },
+    { name: "Dinnerware Sets", href: "/category/餐具套装" },
+    { name: "Collectibles", href: "/category/文玩把件" },
+    { name: "Wine Sets", href: "/category/酒具系列" },
+    { name: "Antiques", href: "/category/古董臻品" },
   ];
 
   return (
     <footer className="bg-gradient-to-b from-stone-900 via-stone-800 to-stone-900 text-white">
-      {/* 主要内容区域 */}
+      {/* Main Content */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
-          {/* 公司信息 */}
+          {/* Company Info */}
           <div className="col-span-1 md:col-span-2 lg:col-span-1">
             <div className="mb-6">
               <Image
                 src="/logo.png"
-                alt="御鸿霖瓷器"
+                alt="Yuhonglin Porcelain"
                 width={60}
                 height={60}
                 className="mb-4"
               />
               <h3 className="text-2xl font-bold font-serif text-amber-400 mb-2">
-                御鸿霖瓷器
+                Yuhonglin Porcelain
               </h3>
               <p className="text-sm text-stone-400 tracking-wider">
-                传承千年瓷艺之美
+                Inheriting the beauty of thousand years of porcelain craftsmanship
               </p>
             </div>
             <p className="text-stone-300 text-sm leading-relaxed mb-6">
-              专注于景德镇高品质瓷器的传承与创新，每一件作品都凝聚着匠人的心血与智慧，
-              为您呈现中国陶瓷艺术的精髓。
+              Focused on inheriting and innovating high-quality porcelain from Jingdezhen. Every piece embodies the craftsman's effort and wisdom, presenting the essence of Chinese ceramic art.
             </p>
             
-            {/* 社交媒体 */}
+            {/* Social Media */}
             <div className="flex space-x-4">
               {socialLinks.map((item) => (
                 <motion.a
@@ -107,10 +106,10 @@ const Footer = () => {
             </div>
           </div>
 
-          {/* 产品分类 */}
+          {/* Product Categories */}
           <div>
             <h3 className="text-lg font-bold mb-6 text-amber-400 font-serif">
-              产品系列
+              Product Categories
             </h3>
             <ul className="space-y-3">
               {productCategories.map((item) => (
@@ -127,10 +126,10 @@ const Footer = () => {
             </ul>
           </div>
 
-          {/* 快速链接 */}
+          {/* Quick Links */}
           <div>
             <h3 className="text-lg font-bold mb-6 text-amber-400 font-serif">
-              快速链接
+              Quick Links
             </h3>
             <ul className="space-y-3">
               {quickLinks.map((item) => (
@@ -147,33 +146,33 @@ const Footer = () => {
             </ul>
           </div>
 
-          {/* 联系我们 */}
+          {/* Contact Us */}
           <div>
             <h3 className="text-lg font-bold mb-6 text-amber-400 font-serif">
-              联系我们
+              Contact Us
             </h3>
             <ul className="space-y-4">
               <li className="flex items-start space-x-3 text-sm">
                 <Phone size={18} className="text-amber-400 mt-0.5 flex-shrink-0" />
                 <div>
-                  <p className="text-stone-300">客服热线</p>
+                  <p className="text-stone-300">Customer Service Hotline</p>
                   <p className="text-white font-medium">400-XXX-XXXX</p>
-                  <p className="text-stone-400 text-xs mt-1">周一至周日 9:00-21:00</p>
+                  <p className="text-stone-400 text-xs mt-1">Mon-Sun 9:00-21:00</p>
                 </div>
               </li>
               <li className="flex items-start space-x-3 text-sm">
                 <Mail size={18} className="text-amber-400 mt-0.5 flex-shrink-0" />
                 <div>
-                  <p className="text-stone-300">邮箱</p>
+                  <p className="text-stone-300">Email</p>
                   <p className="text-white font-medium">contact@yuhonglin.com</p>
                 </div>
               </li>
               <li className="flex items-start space-x-3 text-sm">
                 <MapPin size={18} className="text-amber-400 mt-0.5 flex-shrink-0" />
                 <div>
-                  <p className="text-stone-300">地址</p>
-                  <p className="text-white font-medium">江西省景德镇市</p>
-                  <p className="text-white font-medium">珠山区瓷都大道XXX号</p>
+                  <p className="text-stone-300">Address</p>
+                  <p className="text-white font-medium">Jingdezhen City, Jiangxi Province</p>
+                  <p className="text-white font-medium">Zhu District, Porcelain Avenue XXX</p>
                 </div>
               </li>
             </ul>
@@ -181,20 +180,20 @@ const Footer = () => {
         </div>
       </div>
 
-      {/* 装饰性分割线 */}
+      {/* Decorative Divider */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="border-t border-stone-700"></div>
       </div>
 
-      {/* 底部版权信息 */}
+      {/* Footer Copyright */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
           <div className="text-center md:text-left">
             <p className="text-sm text-stone-400">
-              &copy; 2024 御鸿霖瓷器. 保留所有权利
+              &copy; 2024 Yuhonglin Porcelain. All rights reserved.
             </p>
             <p className="text-xs text-stone-500 mt-1">
-              景德镇陶瓷文化传承 · 中国工艺美术协会会员单位
+              Jingdezhen Ceramic Culture Inheritance · Member of China Arts and Crafts Association
             </p>
           </div>
           
@@ -204,7 +203,7 @@ const Footer = () => {
                 href="/terms"
                 className="text-stone-400 hover:text-amber-400 transition duration-300"
               >
-                服务条款
+                Terms of Service
               </Link>
             </li>
             <li>
@@ -212,7 +211,7 @@ const Footer = () => {
                 href="/privacy"
                 className="text-stone-400 hover:text-amber-400 transition duration-300"
               >
-                隐私政策
+                Privacy Policy
               </Link>
             </li>
             <li>
@@ -220,7 +219,7 @@ const Footer = () => {
                 href="/cookies"
                 className="text-stone-400 hover:text-amber-400 transition duration-300"
               >
-                Cookie政策
+                Cookie Policy
               </Link>
             </li>
             <li>
@@ -230,16 +229,16 @@ const Footer = () => {
                 rel="noopener noreferrer"
                 className="text-stone-400 hover:text-amber-400 transition duration-300"
               >
-                ICP备案号
+                ICP Record Number
               </a>
             </li>
           </ul>
         </div>
 
-        {/* 底部装饰 */}
+        {/* Footer Decorative */}
         <div className="mt-8 text-center">
           <p className="text-stone-500 text-xs font-serif italic">
-            "千年瓷韵 · 匠心传承 · 艺术生活"
+            "Millennia of Porcelain Charm · Masterful Inheritance · Artistic Life"
           </p>
         </div>
       </div>

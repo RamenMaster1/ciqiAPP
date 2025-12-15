@@ -46,7 +46,7 @@ const ToastCartButton = ({ product }: any) => {
 
       if (response.ok) {
         toast({
-          title: "已加入购物车",
+          title: "Added to Cart",
           description: `${product.name} 已添加`,
           style: { backgroundColor: "#4ade80", color: "#fff" },
         });
@@ -77,7 +77,7 @@ const ToastCartButton = ({ product }: any) => {
       ) : (
         <>
           <ShoppingCart className="w-5 h-5 mr-2" />
-          <span className="font-medium">加入购物车</span>
+          <span className="font-medium">Add to Cart</span>
         </>
       )}
     </button>

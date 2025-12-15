@@ -1,4 +1,3 @@
-// app/components/AllOrders.tsx
 "use client";
 
 import { GetOrders } from "@/providers/toolkit/features/GetOrdersSlice";
@@ -74,15 +73,15 @@ const AllOrders = () => {
   if (!loading && (!orders || orders.length === 0)) {
     return (
       <div className="text-center py-20 bg-stone-50 rounded-lg mx-4 mt-8">
-        <p className="text-xl text-gray-500 mb-4">暂无订单</p>
-        <p className="text-gray-400">去挑选几件心仪的瓷器吧！</p>
+        <p className="text-xl text-gray-500 mb-4">No orders yet</p>
+        <p className="text-gray-400">Go pick some porcelain items you like!</p>
       </div>
     );
   }
 
   return (
     <div className="container mx-auto py-8 px-4">
-      <h1 className="text-3xl font-bold mb-8 text-center font-serif">我的订单</h1>
+      <h1 className="text-3xl font-bold mb-8 text-center font-serif">My Orders</h1>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {orders.map((order: any) => (
           <div key={order.id} className="bg-white rounded-xl shadow-sm border border-stone-100 overflow-hidden hover:shadow-md transition-shadow">
@@ -99,7 +98,7 @@ const AllOrders = () => {
                 />
               ) : (
                 <div className="flex items-center justify-center h-full text-gray-400">
-                  暂无图片
+                  No image available
                 </div>
               )}
             </div>
@@ -109,7 +108,7 @@ const AllOrders = () => {
               <div className="flex justify-between items-start mb-4">
                 {/* 🟢 修改 4: 使用 order.product (小写) */}
                 <h2 className="text-lg font-bold font-serif text-gray-900 line-clamp-1">
-                  {order.product?.name || "未知商品"}
+                  {order.product?.name || "Unknown Product"}
                 </h2>
                 <span className="px-2 py-1 bg-amber-50 text-amber-700 text-xs font-bold rounded">
                   {order.status}
@@ -118,22 +117,22 @@ const AllOrders = () => {
 
               <div className="space-y-2 text-sm text-gray-600 mb-4">
                 <p className="flex justify-between">
-                  <span>单价:</span>
+                  <span>Unit Price:</span>
                   {/* 🟢 修改 5: 使用 order.product (小写) */}
                   <span>¥{order.product?.price?.toLocaleString() || 0}</span>
                 </p>
                 <p className="flex justify-between">
-                  <span>数量:</span>
+                  <span>Quantity:</span>
                   <span>x {order.quantity}</span>
                 </p>
                 <p className="flex justify-between pt-2 border-t font-bold text-gray-900">
-                  <span>总计:</span>
+                  <span>Total:</span>
                   <span>¥{order.totalAmount?.toLocaleString() || (order.product?.price * order.quantity).toLocaleString()}</span>
                 </p>
               </div>
 
               <div className="bg-gray-50 p-3 rounded text-xs text-gray-500 space-y-1">
-                <p className="font-semibold text-gray-700 mb-1">收货信息:</p>
+                <p className="font-semibold text-gray-700 mb-1">Shipping Information:</p>
                 {/* 🟢 修改 6: 适配新的地址字段 (name, phone, province...) */}
                 <p>
                   {order.address?.name || order.address?.firstName} {order.address?.phone}
@@ -144,7 +143,7 @@ const AllOrders = () => {
               </div>
 
               <div className="mt-4 text-xs text-gray-400 text-center">
-                下单时间: {new Date(order.createdAt).toLocaleString()}
+                Order Date: {new Date(order.createdAt).toLocaleString()}
               </div>
             </div>
           </div>

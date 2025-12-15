@@ -20,7 +20,7 @@ export const POST = async (req: NextRequest) => {
 
     if (missingFields.length > 0) {
       return NextResponse.json(
-        { message: `缺少必填字段: ${missingFields.join(", ")}` },
+        { message: `Missing required fields: ${missingFields.join(", ")}` },
         { status: 400 }
       );
     }
@@ -34,7 +34,7 @@ export const POST = async (req: NextRequest) => {
     });
 
     if (!cart || cart.items.length === 0) {
-      return NextResponse.json({ message: "购物车是空的" }, { status: 404 });
+      return NextResponse.json({ message: "Cart is empty" }, { status: 404 });
     }
 
     // 4. 创建收货地址 (使用正确的字段名)
@@ -82,13 +82,13 @@ export const POST = async (req: NextRequest) => {
     });
 
     return NextResponse.json(
-      { message: "下单成功！" },
+      { message: "Order placed successfully!" },
       { status: 200 }
     );
   } catch (error: any) {
     console.error("Create order error:", error);
     return NextResponse.json(
-      { message: error.message || "服务器内部错误" },
+      { message: error.message || "Internal server error" },
       { status: 500 }
     );
   }

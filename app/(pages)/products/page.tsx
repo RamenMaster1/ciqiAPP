@@ -2,8 +2,8 @@ import AllProduct from "@/app/components/AllProducts";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "全部产品 - 御鸿霖瓷器",
-  description: "浏览御鸿霖瓷器的全部产品，精选景德镇高品质瓷器",
+  title: "All Products - Yuhonglin Porcelain",
+  description: "Browse all products from Yuhonglin Porcelain, featuring high-quality Jingdezhen porcelain",
 };
 
 const AllProducts = () => {

@@ -53,8 +53,8 @@ const AllProduct = ({ cat }: { cat: string }) => {
         
         setProducts(productsData);
       } catch (err: any) {
-        console.error("获取产品失败:", err);
-        setError(err.message || "获取产品失败");
+        console.error("Failed to fetch products:", err);
+        setError(err.message || "Failed to fetch products");
       } finally {
         setIsLoading(false);
       }
@@ -98,13 +98,13 @@ const AllProduct = ({ cat }: { cat: string }) => {
     return (
       <div className="max-w-7xl mx-auto px-4 py-16 text-center">
         <div className="text-6xl mb-4">⚠️</div>
-        <h2 className="text-2xl font-bold text-red-600 mb-2">加载失败</h2>
+        <h2 className="text-2xl font-bold text-red-600 mb-2">Load Failed</h2>
         <p className="text-gray-600 mb-4">{error}</p>
         <button
           onClick={() => window.location.reload()}
           className="px-6 py-2 bg-amber-600 text-white rounded-lg hover:bg-amber-700 transition-colors"
         >
-          重新加载
+          Reload
         </button>
       </div>
     );
@@ -117,7 +117,7 @@ const AllProduct = ({ cat }: { cat: string }) => {
           {cat}
         </h1>
         <p className="text-gray-600">
-          共 {products.length} 件产品
+          Total {products.length} products
         </p>
       </div>
 
@@ -126,7 +126,7 @@ const AllProduct = ({ cat }: { cat: string }) => {
           <div className="w-full sm:w-96">
             <input
               type="text"
-              placeholder="搜索产品名称..."
+              placeholder="Search product name..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent"
@@ -135,18 +135,18 @@ const AllProduct = ({ cat }: { cat: string }) => {
 
           <div className="w-full sm:w-auto flex items-center gap-2">
             <label className="text-gray-700 font-medium whitespace-nowrap">
-              排序：
+              Sort by:
             </label>
             <select
               value={sortOption}
               onChange={(e) => setSortOption(e.target.value)}
               className="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent"
             >
-              <option value="default">默认排序</option>
-              <option value="price-low">价格从低到高</option>
-              <option value="price-high">价格从高到低</option>
-              <option value="name-asc">名称 A-Z</option>
-              <option value="name-desc">名称 Z-A</option>
+              <option value="default">Default</option>
+              <option value="price-low">Price: Low to High</option>
+              <option value="price-high">Price: High to Low</option>
+              <option value="name-asc">Name: A-Z</option>
+              <option value="name-desc">Name: Z-A</option>
             </select>
           </div>
         </div>
@@ -162,19 +162,19 @@ const AllProduct = ({ cat }: { cat: string }) => {
         <div className="text-center py-16">
           <div className="text-6xl mb-4">🏺</div>
           <h3 className="text-xl font-bold text-gray-400 mb-2">
-            {searchTerm ? "未找到匹配的产品" : "该分类暂无产品"}
+            {searchTerm ? "No matching products found" : "No products in this category"}
           </h3>
           <p className="text-gray-500">
             {searchTerm
-              ? "请尝试其他搜索关键词"
-              : "敬请期待更多精美瓷器上架"}
+              ? "Try other search keywords"
+              : "Please look forward to more exquisite porcelain pieces"}
           </p>
           {searchTerm && (
             <button
               onClick={() => setSearchTerm("")}
               className="mt-4 px-6 py-2 bg-amber-600 text-white rounded-lg hover:bg-amber-700 transition-colors"
             >
-              清除搜索
+              Clear Search
             </button>
           )}
         </div>
@@ -183,7 +183,7 @@ const AllProduct = ({ cat }: { cat: string }) => {
       {products.length > 0 && (
         <div className="mt-12 p-6 bg-amber-50 rounded-lg">
           <h2 className="text-xl font-bold text-gray-900 mb-2 font-serif">
-            关于{cat}
+            About {cat}
           </h2>
           <p className="text-gray-700">
             {getCategoryDescription(cat)}
@@ -196,17 +196,17 @@ const AllProduct = ({ cat }: { cat: string }) => {
 
 function getCategoryDescription(category: string): string {
   const descriptions: Record<string, string> = {
-    "茶具系列": "精选景德镇茶具，每一件都是匠心之作。从茶壶、茶杯到茶盘，将传统工艺与现代审美完美结合。",
-    "花瓶摆件": "精美瓷器花瓶和摆件，为您的居室增添艺术气息。每一件都是独特的艺术品。",
-    "餐具套装": "高品质瓷器餐具，让每一餐都充满仪式感。安全环保，经久耐用。",
-    "文玩把件": "传统文人雅玩，可把玩可收藏。工艺精湛，极具艺术价值。",
-    "酒具系列": "传统酒器，品酒论道之佳器。让把酒言欢更添雅致。",
-    "古董臻品": "精选古董瓷器，每一件都是历史的见证。收藏价值极高。",
-    "青花瓷": "经典青花瓷器，釉下彩绘，色彩永不褪色。传承千年的东方美学。",
-    "粉彩瓷": "清代宫廷御用粉彩瓷，色彩柔和细腻，画工精美绝伦。",
+    "Tea Sets": "Selected Jingdezhen tea sets, each a masterpiece. From teapots, cups, to trays, blending traditional craftsmanship with modern aesthetics.",
+    "Vases and Figurines": "Exquisite porcelain vases and figurines to add an artistic touch to your space. Each piece is a unique artwork.",
+    "Dinnerware Sets": "High-quality porcelain dinnerware to make every meal more ceremonial. Safe, environmentally friendly, and durable.",
+    "Collectible Figurines": "Traditional collectible items, perfect for both play and display. The craftsmanship is impeccable, and they hold great artistic value.",
+    "Wine Sets": "Traditional wine sets, ideal for appreciating wine and engaging in philosophical discussions, elevating the experience.",
+    "Antique Collectibles": "Selected antique porcelain pieces, each a historical witness. They hold high value as collectibles.",
+    "Blue and White Porcelain": "Classic blue-and-white porcelain, with underglaze painting that never fades. Inherited from thousands of years of Eastern aesthetics.",
+    "Famille Rose Porcelain": "Qing Dynasty palace Famille Rose porcelain, with soft and delicate colors, featuring exquisite artistry.",
   };
 
-  return descriptions[category] || "精选瓷器产品，传承中国千年陶瓷文化。";
+  return descriptions[category] || "Selected porcelain products, inheriting the millennia-old Chinese ceramic culture.";
 }
 
 export default AllProduct;

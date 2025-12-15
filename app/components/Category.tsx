@@ -80,15 +80,13 @@ const Category = () => {
             <div className="h-px w-16 bg-gradient-to-l from-transparent to-amber-600"></div>
           </div>
           <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6 font-serif">
-            探索我们的
+            Explore Our{" "}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-700 via-amber-600 to-amber-500">
-              瓷器系列
+              Porcelain Collection
             </span>
           </h1>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
-            传承千年瓷艺之美，每一件都是匠心之作。从景德镇的青花瓷到粉彩瓷器，
-            <br className="hidden md:block" />
-            为您呈现中国陶瓷艺术的精髓。
+            Inheriting the beauty of millennia-old porcelain craftsmanship, each piece is a work of art. From Jingdezhen's blue and white porcelain to famille rose, we present the essence of Chinese ceramic art.
           </p>
         </motion.div>
         
@@ -152,7 +150,7 @@ const Category = () => {
                         whileTap={{ scale: 0.95 }}
                         className="w-full bg-amber-600 hover:bg-amber-700 text-white font-semibold py-3 px-6 rounded-lg transition duration-300 flex items-center justify-center space-x-2"
                       >
-                        <span>浏览 {category.label}</span>
+                        <span>Browse {category.label}</span>
                         <svg
                           className="w-4 h-4"
                           fill="none"
@@ -186,7 +184,7 @@ const Category = () => {
           className="mt-16 text-center"
         >
           <p className="text-gray-500 text-sm font-serif italic">
-            千年瓷韵 · 匠心传承
+            Millennia of Porcelain Charm · Masterful Inheritance
           </p>
         </motion.div>
       </div>

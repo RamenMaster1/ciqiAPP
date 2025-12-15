@@ -57,12 +57,12 @@ const CartPage = () => {
         body: JSON.stringify({
           userId: (session?.user as any).id,
           // 下面是模拟数据，必须包含 phone, province, zipCode
-          name: session?.user?.name || "测试用户",
+          name: session?.user?.name || "Test User",
           phone: "13800138000",   // 新增：Schema 必填
-          province: "江西省",     // 修改：state -> province
-          city: "景德镇市",
-          district: "珠山区",     // 新增
-          address: "珠山中路888号",
+          province: "Jiangxi Province",     // 修改：state -> province
+          city: "Jingdezhen City",
+          district: "Zhushan District",     // 新增
+          address: "888 Zhushan Middle Road",
           zipCode: "333000",      // 修改：zip -> zipCode
         }),
       });
@@ -71,8 +71,8 @@ const CartPage = () => {
 
       if (res.ok) {
         toast({
-          title: "下单成功！",
-          description: "即将跳转到订单页...",
+          title: "Order placed successfully!",
+          description: "Redirecting to orders page...",
           style: { backgroundColor: "#4ade80", color: "#fff" },
         });
         // 成功后跳转
@@ -84,7 +84,7 @@ const CartPage = () => {
       }
     } catch (error: any) {
       toast({
-        title: "结算失败",
+        title: "Checkout failed",
         description: error.message,
         variant: "destructive",
       });
@@ -93,18 +93,18 @@ const CartPage = () => {
     }
   };
 
-  if (!session) return <div className="p-20 text-center">请先登录</div>;
-  if (isLoading) return <div className="p-20 text-center">加载购物车中...</div>;
+  if (!session) return <div className="p-20 text-center">Please log in first</div>;
+  if (isLoading) return <div className="p-20 text-center">Loading your cart...</div>;
 
   return (
     <div className="max-w-6xl mx-auto p-6 min-h-screen">
-      <h1 className="text-3xl font-bold mb-8 font-serif border-b pb-4">我的购物车</h1>
+      <h1 className="text-3xl font-bold mb-8 font-serif border-b pb-4">My Cart</h1>
 
       {items.length === 0 ? (
         <div className="text-center py-20 bg-stone-50 rounded-lg">
-          <p className="text-gray-500 mb-6 text-lg">购物车是空的</p>
+          <p className="text-gray-500 mb-6 text-lg">Your cart is empty</p>
           <Link href="/category" className="px-8 py-3 bg-amber-600 text-white rounded-full hover:bg-amber-700 transition">
-            去选购精美瓷器
+            Browse Porcelain
           </Link>
         </div>
       ) : (
@@ -143,9 +143,9 @@ const CartPage = () => {
           {/* 右侧：结算面板 */}
           <div className="lg:col-span-1">
             <div className="bg-white p-6 rounded-xl shadow-sm border border-stone-100 sticky top-24">
-              <h2 className="text-xl font-bold mb-4 font-serif">订单摘要</h2>
+              <h2 className="text-xl font-bold mb-4 font-serif">Order Summary</h2>
               <div className="border-t pt-4 flex justify-between mb-6">
-                <span className="text-lg font-bold">总计</span>
+                <span className="text-lg font-bold">Total</span>
                 <span className="text-xl font-bold text-amber-600">
                   ¥{items.reduce((sum, item) => sum + item.product.price * item.quantity, 0).toLocaleString()}
                 </span>
@@ -156,7 +156,7 @@ const CartPage = () => {
                 disabled={isCheckingOut}
                 className="w-full bg-black text-white py-4 rounded-lg font-bold hover:bg-gray-800 transition-all disabled:opacity-50"
               >
-                {isCheckingOut ? "正在处理..." : "立即结算 (Checkout)"}
+                {isCheckingOut ? "Processing..." : "Checkout Now"}
               </button>
             </div>
           </div>

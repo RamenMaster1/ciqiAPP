@@ -10,12 +10,12 @@ export async function POST(req: NextRequest) {
 
     if (!category) {
       return NextResponse.json(
-        { success: false, message: "请提供分类名称" },
+        { success: false, message: "Please provide a category name" },
         { status: 400 }
       );
     }
 
-    console.log("查询分类:", category);
+    console.log("Querying category:", category);
 
     // 🟢 修正 1：直接根据字符串字段 category 查询
     // 之前是: categories: { some: { name: category } } -> 错误
@@ -29,7 +29,7 @@ export async function POST(req: NextRequest) {
       },
     });
 
-    console.log(`找到 ${products.length} 个产品`);
+    console.log(`Found ${products.length} products`);
 
     const formattedProducts = products.map((product) => ({
       id: product.id,
@@ -44,7 +44,7 @@ export async function POST(req: NextRequest) {
       
       // 保持其他字段的健壮性
       quantity: (product as any).quantity || 0,
-      porcelainType: (product as any).porcelainType || "其他",
+      porcelainType: (product as any).porcelainType || "Other",
       dynasty: (product as any).dynasty,
       craftsman: (product as any).craftsman,
       isFeatured: (product as any).isFeatured || false,
@@ -55,7 +55,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json(
       {
         success: true,
-        message: `获取 ${category} 分类产品成功`,
+        message: `Successfully fetched products for the ${category} category`,
         data: formattedProducts,
         total: formattedProducts.length,
         category: category,
@@ -63,11 +63,11 @@ export async function POST(req: NextRequest) {
       { status: 200 }
     );
   } catch (error: any) {
-    console.error("按分类获取产品错误:", error);
+    console.error("Error fetching products by category:", error);
     return NextResponse.json(
       {
         success: false,
-        message: "获取产品失败",
+        message: "Failed to fetch products",
         error: error.message,
       },
       { status: 500 }
